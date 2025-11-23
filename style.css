@@ -1,0 +1,220 @@
+:root {
+    --bg-color: #0a0a12;
+    --game-bg: #11111a;
+    --text-color: #ffffff;
+    --accent-color: #00f0ff;
+    --grid-color: #2a2a35;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: 'Outfit', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    overflow: hidden;
+}
+
+.game-container {
+    display: flex;
+    gap: 40px;
+    padding: 40px;
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 20px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 0 50px rgba(0, 0, 0, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.game-info {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-width: 200px;
+}
+
+h1 {
+    font-size: 3rem;
+    font-weight: 700;
+    background: linear-gradient(45deg, #ff00cc, #3333ff);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 0 20px rgba(51, 51, 255, 0.5);
+    margin-bottom: 20px;
+}
+
+.score-board {
+    background: rgba(0, 0, 0, 0.3);
+    padding: 20px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    text-align: center;
+}
+
+.score-label {
+    font-size: 0.9rem;
+    color: #888;
+    margin-bottom: 5px;
+    letter-spacing: 2px;
+}
+
+#score {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--accent-color);
+    text-shadow: 0 0 10px var(--accent-color);
+}
+
+.controls-info {
+    margin-top: auto;
+    margin-bottom: 30px;
+    font-size: 0.9rem;
+    color: #aaa;
+}
+
+.controls-info p {
+    margin: 10px 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.controls-info span {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-family: monospace;
+    color: #fff;
+}
+
+button {
+    background: linear-gradient(45deg, #ff00cc, #3333ff);
+    border: none;
+    padding: 15px 30px;
+    color: white;
+    font-family: 'Outfit', sans-serif;
+    font-weight: 700;
+    font-size: 1.1rem;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 20px rgba(51, 51, 255, 0.4);
+}
+
+button:active {
+    transform: translateY(1px);
+}
+
+.game-board-wrapper {
+    position: relative;
+    padding: 4px;
+    background: linear-gradient(180deg, #2a2a35, #11111a);
+    border-radius: 4px;
+    box-shadow: 0 0 30px rgba(0, 0, 0, 0.5);
+}
+
+canvas {
+    display: block;
+    background-color: var(--game-bg);
+    border: 2px solid #333;
+}
+
+#game-over {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.85);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    backdrop-filter: blur(5px);
+    z-index: 10;
+}
+
+.hidden {
+    display: none !important;
+}
+
+#game-over h2 {
+    font-size: 2.5rem;
+    color: #ff0055;
+    margin-bottom: 20px;
+    text-shadow: 0 0 20px #ff0055;
+}
+
+#game-over p {
+    font-size: 1.2rem;
+    margin-bottom: 30px;
+}
+
+#final-score {
+    color: var(--accent-color);
+    font-weight: 700;
+    font-size: 1.5rem;
+}
+
+.next-piece-container {
+    background: rgba(0, 0, 0, 0.3);
+    padding: 15px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    text-align: center;
+    margin-bottom: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+#next-piece {
+    background-color: transparent;
+    margin-top: 10px;
+}
+
+@keyframes flash {
+    0% {
+        background-color: rgba(255, 255, 255, 0.8);
+    }
+
+    100% {
+        background-color: transparent;
+    }
+}
+
+.line-clear-anim {
+    animation: flash 0.1s ease-out;
+}
+
+@media (max-width: 600px) {
+    .game-container {
+        flex-direction: column;
+        padding: 20px;
+        gap: 20px;
+    }
+
+    .game-info {
+        align-items: center;
+        text-align: center;
+    }
+
+    h1 {
+        font-size: 2rem;
+    }
+}
